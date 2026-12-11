@@ -7,9 +7,17 @@ import { join } from "node:path";
 
 const ingredients = ["Eggs", "butter", "Parmesan"] as const;
 
+// The elevating trick is technique only — browned butter and patience —
+// so no fourth ingredient sneaks into the dish.
+const trick =
+  "stir low and slow to silk-soft curds, fold in foaming brown butter, " +
+  "snow Parmesan over — diner eggs, tasting-menu manners.";
+
 function recipeLine(): string {
-  const named = ingredients.join(", ");
-  return `${named}: stir low and slow to silk-soft curds, fold in foaming brown butter, snow Parmesan over — diner eggs, tasting-menu manners.`;
+  if (ingredients.length !== 3) {
+    throw new Error("the recipe must name exactly three ingredients");
+  }
+  return `${ingredients.join(", ")}: ${trick}`;
 }
 
 function main(): void {
